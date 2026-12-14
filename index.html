@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Furry Monsters</title>
+<meta name="description" content="A cozy puzzle game. Three furry friends, three tools, one broken trail to mend before the lanterns go out.">
+<meta name="theme-color" content="#4d7037">
+<meta property="og:title" content="Furry Monsters">
+<meta property="og:description" content="Three furry friends, three tools, one broken trail to mend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="on-title">
+<canvas id="game" tabindex="0" aria-label="Valley map. Move with the arrow keys or by tapping."></canvas>
+
+<main id="title">
+  <h1><img src="assets/title.png" alt="Furry Monsters" width="1128" height="435"></h1>
+  <p class="pitch">Three friends, three tools, one broken trail. Mend it together and get everyone to camp.</p>
+  <div class="trio" id="trio" aria-hidden="true"></div>
+  <button class="btn big" id="play">Start walking</button>
+  <nav aria-label="Camps"><ol class="stops" id="stops"></ol></nav>
+</main>
+
+<section id="hud" aria-label="Game controls">
+  <header class="top">
+    <div class="group">
+      <button class="btn" id="menu">Map</button>
+      <p class="place"><span id="lvlnum"></span><span id="lvlname"></span></p>
+    </div>
+    <div class="pack" id="pack" aria-label="Shared pack"></div>
+    <div class="group end">
+      <button class="btn" id="hint">Hint</button>
+      <button class="btn" id="undo">Undo</button>
+      <button class="btn" id="restart">Restart</button>
+      <button class="btn" id="sound" aria-pressed="true">Sound on</button>
+    </div>
+  </header>
+  <footer class="bottom">
+    <div class="crew" id="crew"></div>
+    <p class="say" id="say" role="status"></p>
+    <button class="btn" id="gather">Gather</button>
+  </footer>
+</section>
+
+<section id="win" role="dialog" aria-labelledby="wintitle" hidden>
+  <h2 id="wintitle">Camp made</h2>
+  <div class="posy" id="posy"></div>
+  <p id="wintext"></p>
+  <div class="row"><button class="btn big" id="next">Next camp</button><button class="btn" id="again">Play again</button></div>
+</section>
+<noscript>Furry Monsters needs JavaScript to run.</noscript>
+<script src="js/atlas.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
